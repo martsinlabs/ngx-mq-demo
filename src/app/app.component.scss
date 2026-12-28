@@ -103,18 +103,6 @@
   font-size: 0.9rem;
 }
 
-.badge {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: var(--accent-text);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-glow);
-  border-radius: 999px;
-  padding: 2px 9px;
-}
-
 /* --- Grid + cards --------------------------------------------------------- */
 .grid {
   display: grid;

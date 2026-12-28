@@ -14,12 +14,14 @@ import {
   colorScheme,
   displayMode,
   down,
+  forcedColors,
   hover,
   MQ_BREAKPOINTS,
   not,
   or,
   orientation,
   pointer,
+  prefersContrast,
   reducedMotion,
   up,
 } from 'ngx-mq';
@@ -106,11 +108,13 @@ export class AppComponent {
     }),
   ];
 
-  // --- Media features (new surface in 3.0) -----------------------------------
+  // --- Media features --------------------------------------------------------
   readonly featureCards: QueryCard[] = [
     card("orientation('landscape')", orientation('landscape')),
     card("colorScheme('dark')", colorScheme('dark')),
     card('reducedMotion()', reducedMotion()),
+    card("prefersContrast('more')", prefersContrast('more')),
+    card("forcedColors('active')", forcedColors('active')),
     card('hover()', hover()),
     card('anyHover()', anyHover()),
     card("pointer('coarse')", pointer('coarse')),
