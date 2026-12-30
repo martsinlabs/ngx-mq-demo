@@ -1,24 +1,29 @@
-# ngx-mq demo
+# ngx-mq playground
 
-Interactive playground for [ngx-mq](https://github.com/martsinlabs/ngx-mq) 22, signal-based media
-queries for Angular 22.
+The live demo of [ngx-mq](https://github.com/martsinlabs/ngx-mq) 22 on Angular 22, deployed at
+[martsinlabs.github.io/ngx-mq-demo](https://martsinlabs.github.io/ngx-mq-demo/).
 
-Built with Angular 22, standalone and zoneless, with custom CSS and no UI framework. The whole page
-reacts to viewport and device changes live, with no subscription code.
+The resizable frame holds a small app shell laid out by three breakpoint signals. Dragging the edge
+of the frame changes the layout. The rows under the frame show every signal with the query behind it
+and the result the browser reports for the frame. The last section reads the media features of the
+device itself.
 
-## What it shows
+## How it works
 
-- `up`, `down`, and `between` over the Tailwind breakpoint scale.
-- The media features `orientation`, `colorScheme`, `reducedMotion`, `prefersContrast`,
-  `forcedColors`, `hover`, `anyHover`, `pointer`, `anyPointer`, `colorGamut`, and `displayMode`.
-- `and`, `or`, and `not` composing query signals into derived conditions.
-- SSR-safe defaults through `provideSsrValue`.
+The build produces one document. Opened plainly, it is the playground. Opened as `index.html?frame`,
+it is the app shell the playground loads into its iframe. ngx-mq evaluates its queries against the
+iframe's own viewport and the shell posts every change to the playground through `postMessage`.
+
+- `src/app/frame/` is the shell inside the frame. Its template is shown on the page as the code the
+  layout comes from. `report.ts` posts the shell's signals to the playground.
+- `src/app/playground/` is the frame with the drag handle, the signal rows, and the device features.
 
 ## Develop
 
-```bash
-npm start      # ng serve on http://localhost:4200/
-npm run build  # production build into dist/
+```sh
+npm install
+npm start
 ```
 
-Resize the window or open the browser device toolbar. Every chip updates live.
+`npm start` serves the playground on `http://localhost:4200/`. `npm run build` writes the production
+build into `dist/`.
