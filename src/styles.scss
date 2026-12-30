@@ -1,29 +1,51 @@
-/* Global tokens + base. Custom dark UI (no Material). */
+/* ngx-mq playground: the docs palette, IBM Plex Sans for prose and IBM Plex Mono for code and numbers. */
 
 :root {
-  --bg: #0b0b0f;
-  --card: #16161d;
-  --border: #262633;
-  --border-hover: #383850;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text: #e8e8ef;
-  --text-dim: #9a9ab0;
+  /* Brand magenta as raw channels. Every tint derives from the one value. */
+  --brand: 228 13 110;
+  --brand-solid: rgb(var(--brand));
 
-  --accent: #4f46e5;
-  --accent-text: #a5b4fc;
-  --accent-soft: rgba(79, 70, 229, 0.16);
-  --accent-glow: rgba(79, 70, 229, 0.35);
+  /* Light palette: near-white paper, ink text, a deeper magenta for text. */
+  --bg: #fbfbfc;
+  --surface: #ffffff;
+  --code-bg: #ecebf0;
+  --hairline: #dddce3;
+  --hairline-light: #e8e7ed;
+  --ink: #1b1a1f;
+  --text: #26252b;
+  --text-2: #3f3e47;
+  --text-3: #5f5e69;
+  --text-4: #9a99a6;
+  --lamp-off: #d8d7de;
+  --accent-text: #c90a61;
 
-  --brand-from: #cd0ff4;
-  --brand-to: #f21111;
-
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
-
-  --radius: 12px;
+  color-scheme: light dark;
 }
 
-* {
+/* Dark palette: soft violet-tinted ink under light gray text. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17161d;
+    --surface: #1e1d25;
+    --code-bg: #2a2932;
+    --hairline: #34333d;
+    --hairline-light: #2c2b34;
+    --ink: #e9e8ed;
+    --text: #d7d6dc;
+    --text-2: #bdbcc4;
+    --text-3: #9d9ca6;
+    --text-4: #6b6a76;
+    --lamp-off: #3c3b45;
+    --accent-text: #ff5fae;
+  }
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -34,26 +56,91 @@ body {
 }
 
 body {
-  background:
-    radial-gradient(
-      1100px 560px at 50% -10%,
-      rgba(124, 58, 237, 0.07),
-      transparent 60%
-    ),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+}
+
+/* Code renders every glyph as typed. Numbers line up. */
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-feature-settings: 'calt' 0;
+  font-variant-numeric: tabular-nums;
 }
 
 a {
-  color: var(--text-dim);
-  text-decoration: none;
-  transition: color 0.15s ease;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--brand) / 0.45);
+  text-underline-offset: 0.15em;
 }
 
-a:hover {
-  color: var(--text);
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-solid);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(var(--brand) / 0.35);
+}
+
+/* Lamp: off is a hollow ring, on is the brand magenta with a soft halo. Shared by every signal row. */
+.lamp {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  border: 1px solid var(--lamp-off);
+  background: transparent;
+  transition:
+    background-color 120ms linear,
+    box-shadow 120ms linear;
+}
+
+.lamp[data-on='true'] {
+  background: var(--brand-solid);
+  border-color: var(--brand-solid);
+  box-shadow: 0 0 0 3px rgb(var(--brand) / 0.22);
+}
+
+.lamp-value {
+  min-width: 3rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+
+.lamp[data-on='true'] + .lamp-value {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
 }

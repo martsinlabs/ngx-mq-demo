@@ -1,0 +1,43 @@
+<div
+  class="shell"
+  [attr.data-layout]="layout()"
+  [class.shell--touch]="touchTargets()"
+  [class.shell--hover]="hoverEffects()">
+  <header class="bar">
+    <span class="bar-title">{{ layout() }} layout</span>
+    @if (isDesktop()) {
+      <nav class="bar-nav">
+        <span>Overview</span>
+        <span>Reports</span>
+        <span>Settings</span>
+      </nav>
+    }
+  </header>
+
+  @if (isDesktop()) {
+    <aside class="side side--sidebar">
+      <span class="region">Sidebar</span>
+      <code>up('lg')</code>
+    </aside>
+  } @else if (isTablet()) {
+    <aside class="side side--rail">
+      <span class="region">Rail</span>
+      <code>between('md', 'lg')</code>
+    </aside>
+  }
+
+  <main class="content">
+    @for (card of cards; track card) {
+      <article class="card">
+        <span class="region">Card {{ card }}</span>
+      </article>
+    }
+  </main>
+
+  @if (isPhone()) {
+    <nav class="bottom-nav">
+      <span class="region">Bottom navigation</span>
+      <code>down('md')</code>
+    </nav>
+  }
+</div>

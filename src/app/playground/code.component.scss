@@ -1,0 +1,30 @@
+/* Calls, tags, and keywords in ink, strings in the brand magenta, structure in the quiet grays. */
+.tok-fn,
+.tok-tag,
+.tok-keyword {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.tok-number,
+.tok-value {
+  color: var(--ink);
+}
+
+.tok-string {
+  color: var(--accent-text);
+}
+
+.tok-ident,
+.tok-text {
+  color: var(--text-2);
+}
+
+.tok-prop,
+.tok-attr {
+  color: var(--text-3);
+}
+
+.tok-punct {
+  color: var(--text-4);
+}

@@ -1,13 +1,11 @@
 import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
-import { provideSsrValue, provideTailwindBreakpoints } from 'ngx-mq';
+import { provideTailwindBreakpoints } from 'ngx-mq';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    // Zoneless change detection: ngx-mq signals drive every update, no Zone.js.
+    // Signals drive every update. No Zone.js.
     provideZonelessChangeDetection(),
-    // Registers Tailwind's breakpoint scale (sm/md/lg/xl/2xl) behind MQ_BREAKPOINTS.
+    // Tailwind's scale: sm 640, md 768, lg 1024, xl 1280, 2xl 1536.
     provideTailwindBreakpoints(),
-    // SSR-safe defaults: queries report `true` before `matchMedia` is available.
-    provideSsrValue(true),
   ],
 };
