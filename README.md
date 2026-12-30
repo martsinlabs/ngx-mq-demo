@@ -1,27 +1,29 @@
-# NGX-MQ Demo
+# ngx-mq playground
 
-Interactive playground for [ngx-mq](https://github.com/martsinlabs/ngx-mq) **v3**,
-signals-native media queries for Angular.
+The live demo of [ngx-mq](https://github.com/martsinlabs/ngx-mq) 3 on Angular 20, deployed at
+[martsinlabs.github.io/ngx-mq-demo/v3](https://martsinlabs.github.io/ngx-mq-demo/v3/).
 
-Built with Angular 20 (standalone, **zoneless**): no Zone.js and no UI framework,
-just custom CSS. The whole page reacts to viewport and device changes live, with
-zero subscription code.
+The resizable frame holds a small app shell laid out by three breakpoint signals. Dragging the edge
+of the frame changes the layout. The rows under the frame show every signal with the query behind it
+and the result the browser reports for the frame. The last section reads the media features of the
+device itself.
 
-## What it shows
+## How it works
 
-- **Breakpoints**: `up` / `down` / `between` over the Tailwind scale.
-- **Media features** (new in 3.0): `orientation`, `colorScheme`, `reducedMotion`,
-  `hover`, `anyHover`, `pointer`, `anyPointer`, `colorGamut`, `displayMode`.
-- **Composition**: `and` / `or` / `not` combine query signals into derived
-  conditions with no extra wiring.
-- **SSR-safe** defaults via `provideSsrValue`.
+The build produces one document. Opened plainly, it is the playground. Opened as `index.html?frame`,
+it is the app shell the playground loads into its iframe. ngx-mq evaluates its queries against the
+iframe's own viewport and the shell posts every change to the playground through `postMessage`.
+
+- `src/app/frame/` is the shell inside the frame. Its template is shown on the page as the code the
+  layout comes from. `report.ts` posts the shell's signals to the playground.
+- `src/app/playground/` is the frame with the drag handle, the signal rows, and the device features.
 
 ## Develop
 
-```bash
-npm start      # ng serve, http://localhost:4200/
-npm run build  # production build into dist/
+```sh
+npm install
+npm start
 ```
 
-Try it: resize the window or open the browser device toolbar, every chip updates
-in real time.
+`npm start` serves the playground on `http://localhost:4200/`. `npm run build` writes the production
+build into `dist/`.
