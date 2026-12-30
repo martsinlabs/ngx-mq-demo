@@ -1,27 +1,29 @@
-# NgxMqDemo
+# ngx-mq playground
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+The live demo of [ngx-mq](https://github.com/martsinlabs/ngx-mq) 2 on Angular 20, deployed at
+[martsinlabs.github.io/ngx-mq-demo/v2](https://martsinlabs.github.io/ngx-mq-demo/v2/).
 
-## Development server
+The resizable frame holds a small app shell laid out by three breakpoint signals. Dragging the edge
+of the frame changes the layout. The rows under the frame show every signal with the query behind it
+and the result the browser reports for the frame. The last section reads the media features of the
+device itself.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## How it works
 
-## Code scaffolding
+The build produces one document. Opened plainly, it is the playground. Opened as `index.html?frame`,
+it is the app shell the playground loads into its iframe. ngx-mq evaluates its queries against the
+iframe's own viewport and the shell posts every change to the playground through `postMessage`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- `src/app/frame/` is the shell inside the frame. Its template is shown on the page as the code the
+  layout comes from. `report.ts` posts the shell's signals to the playground.
+- `src/app/playground/` is the frame with the drag handle, the signal rows, and the device features.
 
-## Build
+## Develop
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```sh
+npm install
+npm start
+```
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`npm start` serves the playground on `http://localhost:4200/`. `npm run build` writes the production
+build into `dist/`.

@@ -1,0 +1,27 @@
+<details #details>
+  <summary [attr.aria-label]="'ngx-mq ' + version() + ', choose a version'">
+    <app-brand-logo [version]="version()" />
+    <svg
+      class="chevron"
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M5 6.25 8 3.5l3 2.75" />
+      <path d="M5 9.75 8 12.5l3-2.75" />
+    </svg>
+  </summary>
+  <nav class="menu" aria-label="Versions">
+    @for (line of lines; track line.major) {
+      <a [href]="line.href" [attr.aria-current]="line.major === version() ? 'true' : null">
+        <span>v{{ line.major }}</span>
+        @if (line.tag !== null) {
+          <span class="tag">{{ line.tag }}</span>
+        }
+      </a>
+    }
+  </nav>
+</details>

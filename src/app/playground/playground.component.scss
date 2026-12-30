@@ -1,0 +1,205 @@
+:host {
+  display: block;
+}
+
+/* Top bar: flat canvas over one hairline, the version switcher on the left, three links on the right. */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface);
+}
+
+.topbar-links {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+}
+
+.topbar-links a {
+  color: var(--text-2);
+  text-decoration: none;
+}
+
+.topbar-links a:hover {
+  color: var(--ink);
+}
+
+/* Wide enough for the frame's full 1440 px span. Desktop screens show it at true size. */
+.page {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  display: grid;
+  gap: 2.5rem;
+}
+
+.intro {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 42rem;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.intro p,
+.device > p {
+  font-size: 1.0625rem;
+  color: var(--text-2);
+}
+
+/* Under the frame: the signal rows on the left, the template they drive on the right. One column on narrow pages. */
+.signals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem 3rem;
+  align-items: start;
+}
+
+.signals-rows,
+.signals-source {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+h2 {
+  font-size: 0.9375rem;
+}
+
+.signals-rows h2 + .rows,
+.device h2 + p {
+  margin-top: -0.25rem;
+}
+
+.signals-rows h2:not(:first-child) {
+  margin-top: 1rem;
+}
+
+/* Rows: one line each, helper call, the query it builds, the lamp and value. */
+.rows {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'code state'
+    'query state';
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.125rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.row dt,
+.row dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.row dt {
+  grid-area: code;
+}
+
+.row-query {
+  grid-area: query;
+}
+
+.row-hint {
+  grid-area: hint;
+  font-size: 0.8125rem;
+  color: var(--text-3);
+}
+
+.row-state {
+  grid-area: state;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: end;
+}
+
+.row code {
+  font-size: 0.8125rem;
+}
+
+.row-code {
+  color: var(--ink);
+}
+
+.row-query code {
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+.code {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--text-2);
+  overflow-x: auto;
+}
+
+.device {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Device rows get the setting behind the feature on a third line, or a third column on wide pages. */
+.rows--device .row {
+  grid-template-areas:
+    'code state'
+    'query state'
+    'hint state';
+}
+
+@media (min-width: 64rem) {
+  .rows--device .row {
+    grid-template-columns: 16rem 1fr 1fr auto;
+    grid-template-areas: 'code query hint state';
+    column-gap: 1.5rem;
+  }
+}
+
+@media (max-width: 64rem) {
+  .signals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Narrow screens keep every link whole. The links row drops under the lockup when the two cannot share a line. */
+@media (max-width: 40rem) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .topbar-links {
+    gap: 0.875rem;
+  }
+
+  .topbar-links a {
+    white-space: nowrap;
+  }
+
+  .page {
+    padding: 1.75rem 1rem 3rem;
+    gap: 2rem;
+  }
+}

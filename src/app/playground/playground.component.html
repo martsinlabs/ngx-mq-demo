@@ -1,0 +1,77 @@
+<header class="topbar">
+  <app-line-switch version="2" />
+  <nav class="topbar-links" aria-label="Links">
+    <a href="https://martsinlabs.github.io/ngx-mq/v2/">Docs</a>
+    <a href="https://stackblitz.com/github/martsinlabs/ngx-mq-demo/tree/demo/v2?file=src/app/frame/frame.component.ts"
+      >Open in StackBlitz</a
+    >
+    <a href="https://github.com/martsinlabs/ngx-mq">GitHub</a>
+  </nav>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <h1>Media queries as Angular signals.</h1>
+    <p>
+      Drag the edge of the frame. The app inside lays itself out from three breakpoint signals. Every row under it is
+      the real matchMedia result for the frame.
+    </p>
+  </section>
+
+  <app-viewport-frame (stateChange)="state.set($event)" />
+
+  <div class="signals">
+    <section class="signals-rows">
+      <h2>Breakpoints</h2>
+      <dl class="rows">
+        @for (row of breakpointRows(); track row.code) {
+          <div class="row">
+            <dt><code class="row-code" [appCode]="row.code" lang="call"></code></dt>
+            <dd class="row-query"><code [appCode]="row.query" lang="query"></code></dd>
+            <dd class="row-state">
+              <span class="lamp" [attr.data-on]="row.value" aria-hidden="true"></span>
+              <span class="lamp-value">{{ row.value }}</span>
+            </dd>
+          </div>
+        }
+      </dl>
+
+      <h2>Composition</h2>
+      <dl class="rows">
+        @for (row of compositionRows(); track row.code) {
+          <div class="row">
+            <dt><code class="row-code" [appCode]="row.code" lang="call"></code></dt>
+            <dd class="row-query"><code [appCode]="row.query" lang="query"></code></dd>
+            <dd class="row-state">
+              <span class="lamp" [attr.data-on]="row.value" aria-hidden="true"></span>
+              <span class="lamp-value">{{ row.value }}</span>
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+
+    <section class="signals-source">
+      <h2>Template of the frame</h2>
+      <pre class="code"><code [appCode]="frameTemplate" lang="template"></code></pre>
+    </section>
+  </div>
+
+  <section class="device">
+    <h2>Your device</h2>
+    <p>These helpers read the window and the device the playground runs on. Change the setting and the row follows.</p>
+    <dl class="rows rows--device">
+      @for (feature of device; track feature.code) {
+        <div class="row">
+          <dt><code class="row-code" [appCode]="feature.code" lang="call"></code></dt>
+          <dd class="row-query"><code [appCode]="feature.query" lang="query"></code></dd>
+          <dd class="row-hint">{{ feature.hint }}</dd>
+          <dd class="row-state">
+            <span class="lamp" [attr.data-on]="feature.value()" aria-hidden="true"></span>
+            <span class="lamp-value">{{ feature.value() }}</span>
+          </dd>
+        </div>
+      }
+    </dl>
+  </section>
+</main>
