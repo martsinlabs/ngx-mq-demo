@@ -1,0 +1,102 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    strategy:
+      matrix:
+        line:
+          - { name: v22, branch: demo/v22, base: /ngx-mq-demo/ }
+          - { name: v21, branch: demo/v21, base: /ngx-mq-demo/v21/ }
+          - { name: v3, branch: demo/v3, base: /ngx-mq-demo/v3/ }
+          - { name: v2, branch: demo/v2, base: /ngx-mq-demo/v2/ }
+          - { name: v1, branch: demo/v1, base: /ngx-mq-demo/v1/ }
+
+    steps:
+      - name: Checkout ${{ matrix.line.branch }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.line.branch }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build the playground
+        run: npm run build -- --base-href ${{ matrix.line.base }}
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.line.name }}
+          path: dist/ngx-mq-demo/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Place the 22 line at the root
+        uses: actions/download-artifact@v4
+        with:
+          name: v22
+          path: site
+
+      - name: Place the 21 line under v21
+        uses: actions/download-artifact@v4
+        with:
+          name: v21
+          path: site/v21
+
+      - name: Place the 3 line under v3
+        uses: actions/download-artifact@v4
+        with:
+          name: v3
+          path: site/v3
+
+      - name: Place the 2 line under v2
+        uses: actions/download-artifact@v4
+        with:
+          name: v2
+          path: site/v2
+
+      - name: Place the 1 line under v1
+        uses: actions/download-artifact@v4
+        with:
+          name: v1
+          path: site/v1
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

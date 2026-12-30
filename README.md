@@ -1,27 +1,18 @@
-# NgxMqDemo
+# ngx-mq demo
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+The live playground of [ngx-mq](https://github.com/martsinlabs/ngx-mq), one build per release line, published
+on GitHub Pages from this repository.
 
-## Development server
+| Line      | Angular | Playground                                                                              | Source                                                               |
+| --------- | ------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| ngx-mq 22 | 22      | [martsinlabs.github.io/ngx-mq-demo](https://martsinlabs.github.io/ngx-mq-demo/)         | [demo/v22](https://github.com/martsinlabs/ngx-mq-demo/tree/demo/v22) |
+| ngx-mq 21 | 21      | [martsinlabs.github.io/ngx-mq-demo/v21](https://martsinlabs.github.io/ngx-mq-demo/v21/) | [demo/v21](https://github.com/martsinlabs/ngx-mq-demo/tree/demo/v21) |
+| ngx-mq 3  | 20      | [martsinlabs.github.io/ngx-mq-demo/v3](https://martsinlabs.github.io/ngx-mq-demo/v3/)   | [demo/v3](https://github.com/martsinlabs/ngx-mq-demo/tree/demo/v3)   |
+| ngx-mq 2  | 20      | [martsinlabs.github.io/ngx-mq-demo/v2](https://martsinlabs.github.io/ngx-mq-demo/v2/)   | [demo/v2](https://github.com/martsinlabs/ngx-mq-demo/tree/demo/v2)   |
+| ngx-mq 1  | 18      | [martsinlabs.github.io/ngx-mq-demo/v1](https://martsinlabs.github.io/ngx-mq-demo/v1/)   | [demo/v1](https://github.com/martsinlabs/ngx-mq-demo/tree/demo/v1)   |
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Every `demo/*` branch is a standalone Angular app with its own README. The Deploy workflow on `main` builds each
+branch and publishes them together. The 22 line sits at the root of the site. The older lines sit under their own
+paths. Pushing to `main` or to any `demo/*` branch redeploys the whole site.
 
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+To open a line in StackBlitz, append its branch to `https://stackblitz.com/github/martsinlabs/ngx-mq-demo/tree/`.
