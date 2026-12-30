@@ -1,7 +1,7 @@
 # ngx-mq playground
 
-The live demo of [ngx-mq](https://github.com/martsinlabs/ngx-mq) 22 on Angular 22, deployed at
-[martsinlabs.github.io/ngx-mq-demo](https://martsinlabs.github.io/ngx-mq-demo/).
+The live demo of [ngx-mq](https://github.com/martsinlabs/ngx-mq) 21 on Angular 21, deployed at
+[martsinlabs.github.io/ngx-mq-demo/v21](https://martsinlabs.github.io/ngx-mq-demo/v21/).
 
 The resizable frame holds a small app shell laid out by three breakpoint signals. Dragging the edge
 of the frame changes the layout. The rows under the frame show every signal with the query behind it
