@@ -1,0 +1,57 @@
+<div class="controls">
+  <output class="readout" aria-live="off">{{ width() }} px</output>
+  <div class="presets" role="group" aria-label="Frame width">
+    @for (preset of presets; track preset.px) {
+      <button type="button" [attr.aria-pressed]="width() === preset.px" (click)="setWidth(preset.px)">
+        {{ preset.label }}
+      </button>
+    }
+  </div>
+</div>
+
+@if (!narrow()) {
+  <div class="ruler" aria-hidden="true" [style.width.px]="rulerWidth()">
+    @for (tick of ticks; track tick.name) {
+      <span class="tick" [style.--at.%]="tick.at"
+        >{{ tick.name }}<span class="tick-px"> {{ tick.px }}</span></span
+      >
+    }
+  </div>
+}
+
+<div class="stage" #stage>
+  <div
+    class="frame"
+    #frame
+    [style.width.px]="width() * scale()"
+    [style.height.px]="height * scale()"
+    [style.visibility]="measured() ? null : 'hidden'">
+    <iframe
+      #doc
+      class="doc"
+      src="index.html?frame"
+      title="Frame document"
+      [style.width.px]="width()"
+      [style.height.px]="height"
+      [style.transform]="'scale(' + scale() + ')'"
+      [style.pointer-events]="dragging() ? 'none' : null"></iframe>
+    <div
+      class="handle"
+      role="slider"
+      tabindex="0"
+      aria-label="Frame width"
+      [attr.aria-valuemin]="min"
+      [attr.aria-valuemax]="max"
+      [attr.aria-valuenow]="width()"
+      [attr.aria-valuetext]="width() + ' pixels'"
+      [attr.data-dragging]="dragging() ? 'true' : null"
+      (pointerdown)="startDrag($event)"
+      (pointermove)="drag($event)"
+      (pointerup)="endDrag()"
+      (pointercancel)="endDrag()"
+      (lostpointercapture)="endDrag()"
+      (keydown)="keydown($event)">
+      <span class="grip" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
