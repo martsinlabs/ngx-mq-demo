@@ -1,7 +1,8 @@
 # ngx-mq demo
 
 The live playground of [ngx-mq](https://github.com/martsinlabs/ngx-mq), one build per release line, published
-on GitHub Pages from this repository.
+on GitHub Pages from this repository. The guides and the API reference of the library live at
+[martsinlabs.github.io/ngx-mq](https://martsinlabs.github.io/ngx-mq/).
 
 | Line      | Angular | Playground                                                                              | Source                                                               |
 | --------- | ------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
@@ -16,3 +17,7 @@ branch and publishes them together. The 22 line sits at the root of the site. Th
 paths. Pushing to `main` or to any `demo/*` branch redeploys the whole site.
 
 To open a line in StackBlitz, append its branch to `https://stackblitz.com/github/martsinlabs/ngx-mq-demo/tree/`.
+
+## License
+
+[MIT](./LICENSE) © Martsin Labs
